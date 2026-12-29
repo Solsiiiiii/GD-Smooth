@@ -20,12 +20,21 @@ namespace {
             fps = 60;
         }
 
-        auto director = CCDirector::sharedDirector();
-        if (director) {
-            // This requests a different Cocos2d animation interval. iOS may clamp
-            // presentation to the device's physical display refresh rate.
-            director->setAnimationInterval(1.0 / static_cast<double>(fps));
-            log::info("GD Smooth: requested {} FPS animation interval", fps);
+        if (fps > 60) {
+            // Do not pass sub-1/60 intervals to the legacy iOS display-link
+            // implementation. On a 60Hz device this can become an invalid
+            // frame interval. A dedicated iOS timing hook is required first.
+            log::warn(
+                "GD Smooth: {} FPS is selected but not applied yet; "
+                "high-rate iOS timing is still under development.",
+                fps
+            );
+            return;
+        }
+
+        if (auto director = CCDirector::sharedDirector()) {
+            director->setAnimationInterval(1.0 / 60.0);
+            log::info("GD Smooth: using the safe 60 FPS baseline");
         }
     }
 }
