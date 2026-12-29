@@ -1,4 +1,5 @@
 #include <Geode/Geode.hpp>
+#include <Geode/modify/PlayLayer.hpp>
 #include <chrono>
 #include <string>
 
@@ -43,7 +44,7 @@ $on_mod(Loaded) {
     auto mod = Mod::get();
     applyFPSTarget(mod->getSettingValue<std::string>("fps-target"));
 
-    listenForSettingChanges("fps-target", +[](std::string value) {
+    listenForSettingChanges<std::string>("fps-target", +[](std::string value) {
         applyFPSTarget(value);
     });
 }
@@ -56,8 +57,8 @@ class $modify(GDSmoothPlayLayer, PlayLayer) {
         unsigned int frameCount = 0;
     };
 
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) {
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
+        if (!PlayLayer::init(level, dontCreateObjects)) {
             return false;
         }
 
