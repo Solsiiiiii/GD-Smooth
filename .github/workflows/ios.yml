@@ -1,0 +1,32 @@
+name: Build GD Smooth (iOS)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-ios:
+    name: Build iOS .geode
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          target: iOS
+          combine: true
+
+      - name: Package build output
+        id: package
+        uses: geode-sdk/build-geode-mod/combine@main
+
+      - name: Upload .geode artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GD-Smooth-iOS
+          path: ${{ steps.package.outputs.build-output }}
+          if-no-files-found: error
