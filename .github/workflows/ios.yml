@@ -20,7 +20,12 @@ jobs:
           target: iOS
           combine: true
 
-      - name: Package build output
+  package:
+    name: Package iOS build
+    runs-on: ubuntu-latest
+    needs: [build-ios]
+    steps:
+      - name: Combine build output
         id: package
         uses: geode-sdk/build-geode-mod/combine@main
 
