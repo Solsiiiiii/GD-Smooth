@@ -7,18 +7,18 @@
   "name": "GD Smooth",
   "version": "v0.1.0",
   "developer": "Solsiiiiii",
-  "description": "Experimental frame pacing controls and an in-game update-rate counter for Geometry Dash on iOS.",
+  "description": "Experimental iOS frame pacing controls and an in-game update-rate counter for Geometry Dash.",
   "settings": {
     "fps-target": {
       "name": "Fixed FPS target",
-      "description": "Experimental internal frame interval target. The iPad Air 2 display is still limited to 60Hz.",
+      "description": "Choose 60, 120, 180, or 240. Only the safe 60 FPS baseline is applied in this prototype; higher targets are reserved until the iOS timing hook is implemented.",
       "type": "string",
       "default": "60",
       "one-of": ["60", "120", "180", "240"]
     },
     "show-counter": {
       "name": "Show FPS counter",
-      "description": "Shows the measured PlayLayer update rate in the top-left corner. This is not a GPU presentation counter.",
+      "description": "Shows measured PlayLayer update calls per second. This is not a GPU presentation counter.",
       "type": "bool",
       "default": true,
       "requires-restart": true
