@@ -1,37 +1,23 @@
 #include <Geode/Geode.hpp>
-#include <string>
-#include <stdexcept>
+#include <algorithm>
+#include <cstdint>
 
 using namespace geode::prelude;
 
 namespace {
-    constexpr int MIN_FPS = 1;
-    constexpr int MAX_FPS = 60;
-    constexpr int DEFAULT_FPS = 60;
+    constexpr int64_t MIN_FPS = 1;
+    constexpr int64_t MAX_FPS = 60;
+    constexpr int64_t DEFAULT_FPS = 60;
 
-    int parseFPSTarget(std::string const& value) {
-        try {
-            size_t parsed = 0;
-            int fps = std::stoi(value, &parsed);
+    void applyFPSTarget(int64_t requestedFPS) {
+        auto fps = std::clamp(requestedFPS, MIN_FPS, MAX_FPS);
 
-            // Reject trailing characters instead of silently accepting "60abc".
-            if (parsed != value.size() || fps < MIN_FPS || fps > MAX_FPS) {
-                throw std::out_of_range("FPS target outside supported range");
-            }
-
-            return fps;
-        } catch (...) {
+        if (fps != requestedFPS) {
             log::warn(
-                "GD Smooth: invalid FPS target '{}'. Using {} FPS. "
-                "Enter a whole number from {} to {}.",
-                value, DEFAULT_FPS, MIN_FPS, MAX_FPS
+                "GD Smooth: FPS target {} is outside the supported range. Clamped to {}.",
+                requestedFPS, fps
             );
-            return DEFAULT_FPS;
         }
-    }
-
-    void applyFPSTarget(std::string const& value) {
-        int fps = parseFPSTarget(value);
 
         if (auto director = CCDirector::sharedDirector()) {
             director->setAnimationInterval(1.0 / static_cast<double>(fps));
@@ -45,9 +31,9 @@ namespace {
 $on_mod(Loaded) {
     auto mod = Mod::get();
 
-    applyFPSTarget(mod->getSettingValue<std::string>("fps-target"));
+    applyFPSTarget(mod->getSettingValue<int64_t>("fps-target"));
 
-    listenForSettingChanges<std::string>("fps-target", +[](std::string value) {
+    listenForSettingChanges<int64_t>("fps-target", +[](int64_t value) {
         applyFPSTarget(value);
     });
 }
