@@ -5,18 +5,20 @@
   },
   "id": "solsiiiiii.gd-smooth",
   "name": "GD Smooth",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "developer": "Solsiiiiii",
-  "description": "Custom iOS frame-rate cap with Eclipse Menu FPS label compatibility.",
+  "description": "Custom FPS target with iOS display-rate limiting and Eclipse FPS label compatibility.",
   "settings": {
     "fps-target": {
       "name": "Target FPS",
-      "description": "Enter a whole number from 1 to 60. Changes apply immediately. The actual rate is limited by your display and iOS.",
+      "description": "Choose a target from 1 to 240. Actual FPS is limited by your device display refresh rate (60 FPS maximum on iPad Air 2).",
       "type": "int",
       "default": 60,
       "min": 1,
-      "max": 60,
+      "max": 240,
       "control": {
+        "slider": true,
+        "slider-step": 1,
         "input": true
       }
     }
