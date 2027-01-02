@@ -1,5 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <string>
+#include <stdexcept>
 
 using namespace geode::prelude;
 
