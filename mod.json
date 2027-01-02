@@ -12,8 +12,13 @@
     "fps-target": {
       "name": "Target FPS",
       "description": "Enter a whole number from 1 to 60. Changes apply immediately. The actual rate is limited by your display and iOS.",
-      "type": "string",
-      "default": "60"
+      "type": "int",
+      "default": 60,
+      "min": 1,
+      "max": 60,
+      "control": {
+        "input": true
+      }
     }
   }
 }
