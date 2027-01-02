@@ -5,23 +5,15 @@
   },
   "id": "solsiiiiii.gd-smooth",
   "name": "GD Smooth",
-  "version": "v0.1.0",
+  "version": "v1.0.0",
   "developer": "Solsiiiiii",
-  "description": "Experimental iOS frame pacing controls and an in-game update-rate counter for Geometry Dash.",
+  "description": "Custom iOS frame-rate cap with Eclipse Menu FPS label compatibility.",
   "settings": {
     "fps-target": {
-      "name": "Fixed FPS target",
-      "description": "Choose 60, 120, 180, or 240. Only the safe 60 FPS baseline is applied in this prototype; higher targets are reserved until the iOS timing hook is implemented.",
+      "name": "Target FPS",
+      "description": "Enter a whole number from 1 to 60. Changes apply immediately. The actual rate is limited by your display and iOS.",
       "type": "string",
-      "default": "60",
-      "one-of": ["60", "120", "180", "240"]
-    },
-    "show-counter": {
-      "name": "Show FPS counter",
-      "description": "Shows measured PlayLayer update calls per second. This is not a GPU presentation counter.",
-      "type": "bool",
-      "default": true,
-      "requires-restart": true
+      "default": "60"
     }
   }
 }
