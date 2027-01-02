@@ -1,14 +1,15 @@
 # GD Smooth
 
-Experimental iOS frame pacing controls and an in-game update-rate counter for Geometry Dash.
+Custom iOS frame-rate cap for Geometry Dash 2.2091.
 
-## Current prototype
+## Features
 
-- Fixed target selector for 60 / 120 / 180 / 240.
-- Only the safe 60 FPS baseline is applied.
-- Higher targets are intentionally not applied yet. A dedicated iOS timing hook must be implemented and tested before using intervals shorter than 1/60 second.
-- The on-screen counter measures PlayLayer update calls, not GPU-presented frames.
+- Enter a custom whole-number FPS target from 1 to 60.
+- Changes apply immediately.
+- Uses the game's Cocos animation interval.
+- Compatible with Eclipse Menu FPS labels: use `{fps}` or `{realFps}` in an Eclipse custom label.
+- Does not draw a competing FPS counter.
 
-The iPad Air 2 has a 60Hz display. This mod does not change the display refresh rate, and higher selected targets do not yet unlock higher rendering rates.
+The actual rate depends on iOS scheduling and the device display. The initial target device, iPad Air 2, has a 60 Hz display, so this release intentionally does not offer targets above 60.
 
-This is an experimental development build. Test with the default 60 setting first and keep Geode safe mode available if the game becomes unstable.
+Test at the default 60 FPS first. If the game becomes unstable, disable the mod through Geode safe mode.
