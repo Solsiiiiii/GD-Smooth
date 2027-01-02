@@ -9,7 +9,7 @@ else()
 endif()
 
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
-project(GDSmooth VERSION 0.1.0)
+project(GDSmooth VERSION 1.0.0)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
